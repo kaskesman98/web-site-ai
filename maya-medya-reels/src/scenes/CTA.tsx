@@ -37,7 +37,7 @@ export const CTA: React.FC = () => {
           opacity: interpolate(frame, [16, 26], [0, 1], clamp),
         }}
       >
-        {BRAND.handle}
+        {BRAND.website}
       </Interactive.Div>
       <Interactive.Div
         name="Buton"

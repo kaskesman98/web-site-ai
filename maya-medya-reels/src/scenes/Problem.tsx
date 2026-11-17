@@ -34,7 +34,7 @@ export const Problem: React.FC = () => {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20, marginBottom: 28 }}>
           <div style={{ width: 70, height: 70, borderRadius: 35, backgroundColor: "#3A4034" }} />
-          <div style={{ fontSize: 40, fontWeight: 700 }}>markan</div>
+          <div style={{ fontSize: 40, fontWeight: 700 }}>{BRAND.instaName}</div>
         </div>
         <div style={{ height: 520, borderRadius: 28, backgroundColor: "#262A21", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 44, color: BRAND.muted }}>
           yeni gönderi

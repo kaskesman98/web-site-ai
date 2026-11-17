@@ -14,6 +14,8 @@ const serif = loadSerif("italic", {
 export const BRAND = {
   name: "Maya Medya",
   handle: "@mayamedya",
+  website: "mayamedya.tech",
+  instaName: "Maya Medya",
   accent: "#F4D6B0",
   bg: "#0B0D0A",
   text: "#F5F7F2",
