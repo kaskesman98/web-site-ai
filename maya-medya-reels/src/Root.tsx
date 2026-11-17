@@ -19,6 +19,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="IceRocketsReels" component={IceReels} durationInFrames={ICE_TOTAL} {...base} />
     <Composition id="BuzunKartallariReels" component={KartallarReels} durationInFrames={ICE_TOTAL} {...base} />
     <Still id="MayaKasimPost" component={KasimPost} width={1080} height={1350} />
+    <Still id="MayaKasimStory" component={KasimPost} width={1080} height={1920} defaultProps={{ story: true }} />
     <Folder name="Sahneler">
       <Composition id="Kanca" component={Hook} durationInFrames={75} {...base} />
       <Composition id="Problem" component={Problem} durationInFrames={90} {...base} />
