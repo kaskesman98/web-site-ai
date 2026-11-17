@@ -1,4 +1,5 @@
-import { Composition, Folder } from "remotion";
+import { Composition, Folder, Still } from "remotion";
+import { KasimPost } from "./kasim/KasimPost";
 import { MayaReels, TOTAL } from "./MayaReels";
 import { Hook } from "./scenes/Hook";
 import { Problem } from "./scenes/Problem";
@@ -17,6 +18,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="YuceNakliyatReels" component={YuceReels} durationInFrames={Y_TOTAL} {...base} />
     <Composition id="IceRocketsReels" component={IceReels} durationInFrames={ICE_TOTAL} {...base} />
     <Composition id="BuzunKartallariReels" component={KartallarReels} durationInFrames={ICE_TOTAL} {...base} />
+    <Still id="MayaKasimPost" component={KasimPost} width={1080} height={1350} />
     <Folder name="Sahneler">
       <Composition id="Kanca" component={Hook} durationInFrames={75} {...base} />
       <Composition id="Problem" component={Problem} durationInFrames={90} {...base} />
