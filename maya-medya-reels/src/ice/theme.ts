@@ -2,10 +2,10 @@ import { loadFont } from "@remotion/google-fonts/RussoOne";
 
 const russo = loadFont("normal", { weights: ["400"], subsets: ["latin", "latin-ext"] });
 
-// Ice Rockets HC / Selimpaşa buz pisti marka ayarları
+// Ice Rockets HC / Tekirdağ buz pisti marka ayarları
 export const ICE = {
   name: "Ice Rockets HC",
-  place: "Selimpaşa Buz Pisti",
+  place: "Tekirdağ Buz Pisti",
   blue: "#0A6CFF", // logodaki mavinin (#0266CE) ekranda daha parlak hali
   logoBlue: "#0266CE",
   ice: "#DCEEFF",

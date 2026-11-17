@@ -196,7 +196,7 @@ export const IceBrand: React.FC = () => {
           ...pop(frame, CUE.b1 + 30, 0.7),
         }}
       >
-        Selimpaşa Buz Pisti
+        Tekirdağ Buz Pisti
       </Interactive.Div>
     </AbsoluteFill>
   );
