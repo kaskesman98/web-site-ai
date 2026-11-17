@@ -1,0 +1,24 @@
+import { Composition, Folder } from "remotion";
+import { MayaReels, TOTAL } from "./MayaReels";
+import { Hook } from "./scenes/Hook";
+import { Problem } from "./scenes/Problem";
+import { Brand } from "./scenes/Brand";
+import { Services } from "./scenes/Services";
+import { Punch } from "./scenes/Punch";
+import { CTA } from "./scenes/CTA";
+
+const base = { width: 1080, height: 1920, fps: 30 };
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    <Composition id="MayaMedyaReels" component={MayaReels} durationInFrames={TOTAL} {...base} />
+    <Folder name="Sahneler">
+      <Composition id="Kanca" component={Hook} durationInFrames={75} {...base} />
+      <Composition id="Problem" component={Problem} durationInFrames={90} {...base} />
+      <Composition id="Marka" component={Brand} durationInFrames={75} {...base} />
+      <Composition id="Hizmetler" component={Services} durationInFrames={150} {...base} />
+      <Composition id="Vurus" component={Punch} durationInFrames={75} {...base} />
+      <Composition id="Cagri" component={CTA} durationInFrames={120} {...base} />
+    </Folder>
+  </>
+);
