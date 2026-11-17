@@ -1,6 +1,7 @@
 import { AbsoluteFill, Easing, Interactive, interpolate, useCurrentFrame } from "remotion";
 import { FONT } from "../theme";
 import { YUCE } from "./theme";
+import { CUE, DUR } from "./timeline";
 
 const ease = Easing.bezier(0.16, 1, 0.3, 1);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -61,7 +62,7 @@ export const YHook: React.FC = () => {
     { x: 760, size: 180, at: 42, r: -4 },
   ];
   return (
-    <AbsoluteFill style={{ ...base, padding: "0 90px", justifyContent: "center", scale: interpolate(frame, [0, 75], [1, 1.05], clamp) }}>
+    <AbsoluteFill style={{ ...base, padding: "0 90px", justifyContent: "center", scale: interpolate(frame, [0, DUR.hook], [1, 1.05], clamp) }}>
       <Interactive.Div name="Başlık" style={{ fontSize: 132, fontWeight: 900, letterSpacing: -5, lineHeight: 1, marginTop: -260, ...rise(frame, 0) }}>
         Taşınmak
       </Interactive.Div>
@@ -87,15 +88,14 @@ export const YHook: React.FC = () => {
 };
 
 export const PAINS = ["Eşyalarım kırılır mı?", "Kim taşıyacak bu kadar kutuyu?", "Bir günde biter mi?"];
-export const PAIN_START = 12;
-export const PAIN_GAP = 20;
+export const PAIN_CUES = [CUE.p1, CUE.p2, CUE.p3];
 
 export const YPain: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ ...base, padding: "0 90px", justifyContent: "center", gap: 36 }}>
       {PAINS.map((p, i) => {
-        const start = PAIN_START + i * PAIN_GAP;
+        const start = PAIN_CUES[i] - 2;
         return (
           <div
             key={p}
@@ -116,7 +116,7 @@ export const YPain: React.FC = () => {
           </div>
         );
       })}
-      <Interactive.Div name="Cevap" style={{ marginTop: 50, textAlign: "center", fontSize: 84, fontWeight: 900, letterSpacing: -2, ...rise(frame, 76) }}>
+      <Interactive.Div name="Cevap" style={{ marginTop: 50, textAlign: "center", fontSize: 84, fontWeight: 900, letterSpacing: -2, ...rise(frame, CUE.p4 - 2) }}>
         Bu soruları <span style={serif}>bize bırakın.</span>
       </Interactive.Div>
     </AbsoluteFill>
@@ -173,18 +173,17 @@ export const STEPS = [
   { t: "Güvenli taşıma", d: "Kapıdan kapıya" },
   { t: "Yerleştirme", d: "Yeni evinizde, yerli yerinde" },
 ];
-export const STEP_START = 22;
-export const STEP_GAP = 22;
+export const STEP_CUES = [CUE.s1, CUE.s2, CUE.s3, CUE.s4];
 
 export const YSteps: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ ...base, padding: "0 90px", justifyContent: "center" }}>
-      <Interactive.Div name="Başlık" style={{ fontSize: 104, fontWeight: 900, letterSpacing: -3, marginBottom: 60, ...rise(frame, 0) }}>
+      <Interactive.Div name="Başlık" style={{ fontSize: 104, fontWeight: 900, letterSpacing: -3, marginBottom: 60, ...rise(frame, CUE.s0 - 8) }}>
         Her şey <span style={serif}>bizde.</span>
       </Interactive.Div>
       {STEPS.map((s, i) => {
-        const start = STEP_START + i * STEP_GAP;
+        const start = STEP_CUES[i] - 4;
         return (
           <div
             key={s.t}
@@ -230,13 +229,13 @@ export const YPunch: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ ...base, alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 90px" }}>
-      <div style={{ fontSize: 120, fontWeight: 900, letterSpacing: -4, lineHeight: 1.05, ...pop(frame, 4) }}>Siz anahtarı alın,</div>
-      <div style={{ ...serif, fontSize: 150, lineHeight: 1.1, marginTop: 20, ...pop(frame, 26) }}>gerisi bizden.</div>
+      <div style={{ fontSize: 120, fontWeight: 900, letterSpacing: -4, lineHeight: 1.05, ...pop(frame, CUE.k1 - 2) }}>Siz anahtarı alın,</div>
+      <div style={{ ...serif, fontSize: 150, lineHeight: 1.1, marginTop: 20, ...pop(frame, CUE.k2 - 2) }}>gerisi bizden.</div>
     </AbsoluteFill>
   );
 };
 
-export const Y_CTA_BUTTON_AT = 40;
+export const Y_CTA_BUTTON_AT = CUE.c2 + 6;
 
 export const YCTA: React.FC = () => {
   const frame = useCurrentFrame();
@@ -265,7 +264,7 @@ export const YCTA: React.FC = () => {
           fontSize: 62,
           fontWeight: 900,
           whiteSpace: "nowrap",
-          ...rise(frame, 22, 30),
+          ...rise(frame, CUE.c2 - 4, 30),
         }}
       >
         ☎ {YUCE.phone}
@@ -287,7 +286,7 @@ export const YCTA: React.FC = () => {
       >
         Hemen arayın →
       </Interactive.Div>
-      <div style={{ marginTop: 50, fontSize: 48, fontWeight: 900, letterSpacing: 2, opacity: interpolate(frame, [50, 60], [0, 1], clamp) }}>
+      <div style={{ marginTop: 50, fontSize: 48, fontWeight: 900, letterSpacing: 2, opacity: interpolate(frame, [Y_CTA_BUTTON_AT + 10, Y_CTA_BUTTON_AT + 20], [0, 1], clamp) }}>
         {YUCE.name.toLocaleUpperCase("tr-TR")}
       </div>
     </AbsoluteFill>
