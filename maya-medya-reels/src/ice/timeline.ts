@@ -1,6 +1,7 @@
 import vo from "./vo.json";
 
-// Seslendirmeye göre zamanlama (kare). vo.json her cümlenin süresini tutar.
+// Zamanlama (kare). vo.json her cümlenin okunma süresini tutar; videoda ses yok,
+// süreler sadece yazıların ekranda kalma ritmi için kullanılıyor.
 export type VoId = keyof typeof vo;
 const G = 4;
 

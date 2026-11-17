@@ -4,7 +4,7 @@ import { fade } from "@remotion/transitions/fade";
 import { slide } from "@remotion/transitions/slide";
 import { AbsoluteFill, Sequence, staticFile } from "remotion";
 import { ICE_CTA_BUTTON_AT, IceBackground, IceBrand, IceCTA, IceHook, IcePain, IcePunch, IceSteps, PAIN_CUES, STEP_CUES } from "./scenes";
-import { CUE, DUR, SCENE_VO, VO_LEN } from "./timeline";
+import { CUE, DUR } from "./timeline";
 
 const T = 10;
 const timing = linearTiming({ durationInFrames: T });
@@ -15,18 +15,16 @@ const S = Object.fromEntries(
 export const ICE_TOTAL = S.cta + DUR.cta;
 
 const sfx = [
-  { at: 2, file: "whoosh", volume: 0.35 },
-  { at: S.hook + CUE.h2 - 6, file: "whoosh", volume: 0.35 },
-  ...PAIN_CUES.map((c) => ({ at: S.pain + c - 2, file: "pop", volume: 0.3 })),
-  { at: S.brand, file: "whoosh", volume: 0.5 },
-  { at: S.brand + 20, file: "boom", volume: 0.5 },
-  ...STEP_CUES.map((c) => ({ at: S.steps + c - 4, file: "click", volume: 0.4 })),
-  { at: S.punch + CUE.k1 - 2, file: "whoosh", volume: 0.35 },
-  { at: S.punch + CUE.k2 - 2, file: "whoosh", volume: 0.4 },
-  { at: S.cta + ICE_CTA_BUTTON_AT, file: "pop", volume: 0.4 },
+  { at: 2, file: "whoosh", volume: 0.52 },
+  { at: S.hook + CUE.h2 - 6, file: "whoosh", volume: 0.52 },
+  ...PAIN_CUES.map((c) => ({ at: S.pain + c - 2, file: "pop", volume: 0.45 })),
+  { at: S.brand, file: "whoosh", volume: 0.75 },
+  { at: S.brand + 20, file: "boom", volume: 0.75 },
+  ...STEP_CUES.map((c) => ({ at: S.steps + c - 4, file: "click", volume: 0.6 })),
+  { at: S.punch + CUE.k1 - 2, file: "whoosh", volume: 0.52 },
+  { at: S.punch + CUE.k2 - 2, file: "whoosh", volume: 0.6 },
+  { at: S.cta + ICE_CTA_BUTTON_AT, file: "pop", volume: 0.6 },
 ];
-
-const voice = order.flatMap((scene) => SCENE_VO[scene].map((id) => ({ id, at: S[scene] + CUE[id] })));
 
 export const IceReels: React.FC = () => (
   <AbsoluteFill lang="tr">
@@ -56,11 +54,6 @@ export const IceReels: React.FC = () => (
         <IceCTA />
       </TransitionSeries.Sequence>
     </TransitionSeries>
-    {voice.map((v) => (
-      <Sequence key={v.id} name={`ses-${v.id}`} from={v.at} durationInFrames={VO_LEN[v.id] + 6} layout="none">
-        <Audio src={staticFile(`vo/ice/${v.id}.wav`)} volume={1} />
-      </Sequence>
-    ))}
     {sfx.map((s, i) => (
       <Sequence key={i} name={`sfx-${s.file}`} from={s.at} durationInFrames={30} layout="none">
         <Audio src={staticFile(`sfx/${s.file}.wav`)} volume={s.volume} />
