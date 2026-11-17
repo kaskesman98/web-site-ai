@@ -258,13 +258,13 @@ export const YCTA: React.FC = () => {
         name="Telefon"
         style={{
           marginTop: 70,
-          padding: "26px 50px",
+          padding: "26px 40px",
           borderRadius: 30,
           border: `3px solid ${YUCE.line}`,
           backgroundColor: YUCE.card,
-          fontSize: 72,
+          fontSize: 62,
           fontWeight: 900,
-          letterSpacing: 1,
+          whiteSpace: "nowrap",
           ...rise(frame, 22, 30),
         }}
       >

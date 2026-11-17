@@ -1,7 +1,7 @@
 // Yüce Nakliyat marka ayarları: renk ve iletişim bilgisini buradan değiştir.
 export const YUCE = {
   name: "Yüce Nakliyat",
-  phone: "0 5XX XXX XX XX",
+  phone: "+90 (533) 778 73 61",
   accent: "#FF8A1F",
   bg: "#0D1726",
   card: "#16233A",
