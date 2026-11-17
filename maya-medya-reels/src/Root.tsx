@@ -7,7 +7,7 @@ import { Services } from "./scenes/Services";
 import { Punch } from "./scenes/Punch";
 import { CTA } from "./scenes/CTA";
 import { YuceReels, Y_TOTAL } from "./yuce/YuceReels";
-import { IceReels, ICE_TOTAL } from "./ice/IceReels";
+import { IceReels, ICE_TOTAL, KartallarReels } from "./ice/IceReels";
 
 const base = { width: 1080, height: 1920, fps: 30 };
 
@@ -16,6 +16,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="MayaMedyaReels" component={MayaReels} durationInFrames={TOTAL} {...base} />
     <Composition id="YuceNakliyatReels" component={YuceReels} durationInFrames={Y_TOTAL} {...base} />
     <Composition id="IceRocketsReels" component={IceReels} durationInFrames={ICE_TOTAL} {...base} />
+    <Composition id="BuzunKartallariReels" component={KartallarReels} durationInFrames={ICE_TOTAL} {...base} />
     <Folder name="Sahneler">
       <Composition id="Kanca" component={Hook} durationInFrames={75} {...base} />
       <Composition id="Problem" component={Problem} durationInFrames={90} {...base} />

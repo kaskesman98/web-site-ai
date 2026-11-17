@@ -2,6 +2,7 @@ import { AbsoluteFill, Easing, Img, Interactive, interpolate, staticFile, useCur
 import { FONT } from "../theme";
 import { ICE } from "./theme";
 import { CUE, DUR } from "./timeline";
+import { useBrand } from "./brand";
 
 const ease = Easing.bezier(0.16, 1, 0.3, 1);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -36,9 +37,10 @@ const FLAKES = Array.from({ length: 46 }, (_, i) => ({
 
 export const IceBackground: React.FC = () => {
   const frame = useCurrentFrame();
+  const b = useBrand();
   return (
     <AbsoluteFill style={{ backgroundColor: ICE.bg }}>
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 35%, ${ICE.logoBlue}40 0%, transparent 55%)` }} />
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 35%, ${b.glow}40 0%, transparent 55%)` }} />
       <AbsoluteFill
         style={{
           top: "72%",
@@ -70,6 +72,7 @@ export const IceBackground: React.FC = () => {
 
 // Buzda bırakılan paten izi
 const Trail: React.FC<{ frame: number; start: number }> = ({ frame, start }) => {
+  const b = useBrand();
   const len = 2600;
   const off = interpolate(frame, [start, start + 30], [len, 0], { ...clamp, easing: ease });
   return (
@@ -87,7 +90,7 @@ const Trail: React.FC<{ frame: number; start: number }> = ({ frame, start }) => 
       <path
         d="M -40 450 C 260 450, 320 170, 580 210 S 920 450, 1140 150"
         fill="none"
-        stroke={ICE.blue}
+        stroke={b.accent}
         strokeOpacity={0.7}
         strokeWidth={5}
         strokeLinecap="round"
@@ -100,6 +103,7 @@ const Trail: React.FC<{ frame: number; start: number }> = ({ frame, start }) => 
 
 export const IceHook: React.FC = () => {
   const frame = useCurrentFrame();
+  const b = useBrand();
   return (
     <AbsoluteFill style={{ ...base, padding: "0 90px", justifyContent: "center", scale: interpolate(frame, [0, DUR.hook], [1, 1.05], clamp) }}>
       <Trail frame={frame} start={CUE.h2 - 6} />
@@ -115,7 +119,7 @@ export const IceHook: React.FC = () => {
         </Interactive.Div>
         <Interactive.Div
           name="Cevap"
-          style={{ ...display, fontSize: 96, marginTop: 60, color: ICE.blue, ...pop(frame, CUE.h2 - 2) }}
+          style={{ ...display, fontSize: 96, marginTop: 60, color: b.accent, ...pop(frame, CUE.h2 - 2) }}
         >
           Sorun değil.
         </Interactive.Div>
@@ -129,6 +133,7 @@ const PAINS = ["“Düşerim diye korkuyorum.”", "“Nereden başlayacağımı
 
 export const IcePain: React.FC = () => {
   const frame = useCurrentFrame();
+  const b = useBrand();
   return (
     <AbsoluteFill style={{ ...base, padding: "0 90px", justifyContent: "center", gap: 40 }}>
       {PAINS.map((p, i) => (
@@ -152,7 +157,7 @@ export const IcePain: React.FC = () => {
       ))}
       <Interactive.Div name="Cevap" style={{ marginTop: 70, textAlign: "center", ...rise(frame, CUE.p3 - 2) }}>
         <div style={{ ...display, fontSize: 84 }}>Hepimiz</div>
-        <div style={{ ...display, fontSize: 110, color: ICE.blue, marginTop: 12 }}>sıfırdan</div>
+        <div style={{ ...display, fontSize: 110, color: b.accent, marginTop: 12 }}>sıfırdan</div>
         <div style={{ ...display, fontSize: 84, marginTop: 12 }}>başladık.</div>
       </Interactive.Div>
     </AbsoluteFill>
@@ -161,6 +166,7 @@ export const IcePain: React.FC = () => {
 
 export const IceBrand: React.FC = () => {
   const frame = useCurrentFrame();
+  const b = useBrand();
   return (
     <AbsoluteFill style={{ ...base, alignItems: "center", justifyContent: "center" }}>
       <div
@@ -169,7 +175,7 @@ export const IceBrand: React.FC = () => {
           width: 900,
           height: 900,
           borderRadius: 450,
-          background: `radial-gradient(circle, ${ICE.blue}55 0%, transparent 65%)`,
+          background: `radial-gradient(circle, ${b.accent}55 0%, transparent 65%)`,
           scale: interpolate(frame, [0, 30], [0.6, 1.1], { ...clamp, easing: ease }),
           marginTop: -200,
         }}
@@ -183,20 +189,21 @@ export const IceBrand: React.FC = () => {
           scale: interpolate(frame, [22, DUR.brand], [1, 1.04], clamp),
         }}
       >
-        <Img src={staticFile("ice/logo.png")} style={{ width: 900, height: 900, display: "block" }} />
+        <Img src={staticFile(b.logo)} style={{ width: b.logoSize, height: b.logoSize, display: "block" }} />
       </Interactive.Div>
       <Interactive.Div
         name="Yer"
         style={{
           ...display,
           fontSize: 76,
-          marginTop: 10,
+          marginTop: 36,
           padding: "22px 46px",
-          backgroundColor: ICE.blue,
+          backgroundColor: b.accent,
+          color: b.onAccent,
           ...pop(frame, CUE.b1 + 30, 0.7),
         }}
       >
-        Tekirdağ Buz Pisti
+        {b.place}
       </Interactive.Div>
     </AbsoluteFill>
   );
@@ -207,12 +214,13 @@ const STEPS = ["Buzda dengede durmak", "Güvenli düşüp kalkmak", "İleri kaym
 
 export const IceSteps: React.FC = () => {
   const frame = useCurrentFrame();
+  const b = useBrand();
   return (
     <AbsoluteFill style={{ ...base, padding: "0 90px", justifyContent: "center" }}>
       <Interactive.Div name="Etiket" style={{ fontSize: 48, fontWeight: 700, letterSpacing: 4, color: ICE.muted, ...rise(frame, CUE.s0 - 8, 30) }}>
         YENİ BAŞLAYANLAR İÇİN
       </Interactive.Div>
-      <Interactive.Div name="Başlık" style={{ ...display, fontSize: 116, color: ICE.blue, marginTop: 16, marginBottom: 60, ...glide(frame, CUE.s0 - 2) }}>
+      <Interactive.Div name="Başlık" style={{ ...display, fontSize: 116, color: b.accent, marginTop: 16, marginBottom: 60, ...glide(frame, CUE.s0 - 2) }}>
         Temel eğitim
       </Interactive.Div>
       {STEPS.map((s, i) => {
@@ -234,8 +242,8 @@ export const IceSteps: React.FC = () => {
                 width: 100,
                 height: 90,
                 flexShrink: 0,
-                backgroundColor: ICE.blue,
-                color: ICE.text,
+                backgroundColor: b.accent,
+                color: b.onAccent,
                 fontFamily: ICE.display,
                 fontSize: 54,
                 display: "flex",
@@ -256,12 +264,13 @@ export const IceSteps: React.FC = () => {
 
 export const IcePunch: React.FC = () => {
   const frame = useCurrentFrame();
+  const b = useBrand();
   return (
     <AbsoluteFill style={{ ...base, justifyContent: "center", alignItems: "center", textAlign: "center" }}>
       <Trail frame={frame} start={CUE.k2 - 4} />
       <div style={{ ...display, fontSize: 130, ...glide(frame, CUE.k1 - 2, -1100) }}>Sıfırdan</div>
       <div style={{ ...display, fontSize: 130, marginTop: 10, ...glide(frame, CUE.k1 + 6, -1100) }}>başla,</div>
-      <div style={{ ...display, fontSize: 150, marginTop: 50, color: ICE.blue, ...glide(frame, CUE.k2 - 2, 1100) }}>buzda süzül.</div>
+      <div style={{ ...display, fontSize: 150, marginTop: 50, color: b.accent, ...glide(frame, CUE.k2 - 2, 1100) }}>buzda süzül.</div>
     </AbsoluteFill>
   );
 };
@@ -270,39 +279,59 @@ export const ICE_CTA_BUTTON_AT = CUE.c2 - 2;
 
 export const IceCTA: React.FC = () => {
   const frame = useCurrentFrame();
+  const b = useBrand();
   const t = frame - ICE_CTA_BUTTON_AT - 14;
   const pulse = t > 0 ? 1 + 0.05 * Math.max(0, Math.sin((t / 30) * Math.PI * 2)) : 1;
   return (
     <AbsoluteFill style={{ ...base, alignItems: "center", justifyContent: "center", textAlign: "center", padding: "0 80px" }}>
       <Interactive.Div name="Logo" style={{ ...pop(frame, 0, 0.7) }}>
-        <Img src={staticFile("ice/logo.png")} style={{ width: 460, height: 460, display: "block" }} />
+        <Img src={staticFile(b.logo)} style={{ width: 460, height: 460, display: "block" }} />
       </Interactive.Div>
       <Interactive.Div name="Etiket" style={{ fontSize: 46, fontWeight: 700, letterSpacing: 4, color: ICE.muted, marginTop: 10, ...rise(frame, CUE.c1, 30) }}>
         YENİ BAŞLAYANLAR İÇİN
       </Interactive.Div>
       <Interactive.Div name="Başlık" style={{ marginTop: 24, ...rise(frame, CUE.c1 + 6) }}>
         <div style={{ ...display, fontSize: 104 }}>Temel eğitim</div>
-        <div style={{ ...display, fontSize: 104, color: ICE.blue, marginTop: 10 }}>seansları</div>
+        <div style={{ ...display, fontSize: 104, color: b.accent, marginTop: 10 }}>seansları</div>
       </Interactive.Div>
       <Interactive.Div name="Yer" style={{ fontSize: 56, fontWeight: 700, marginTop: 40, ...rise(frame, CUE.c1 + 30, 30) }}>
-        📍 {ICE.place}
+        📍 {b.place}
       </Interactive.Div>
+      {b.phone ? (
+        <Interactive.Div
+          name="Telefon"
+          style={{
+            marginTop: 40,
+            padding: "24px 44px",
+            borderRadius: 26,
+            border: `3px solid ${ICE.line}`,
+            backgroundColor: ICE.card,
+            fontSize: 66,
+            fontWeight: 900,
+            whiteSpace: "nowrap",
+            ...rise(frame, ICE_CTA_BUTTON_AT - 6, 30),
+          }}
+        >
+          ☎ {b.phone}
+        </Interactive.Div>
+      ) : null}
       <Interactive.Div
         name="Buton"
         style={{
           marginTop: 56,
           padding: "34px 70px",
-          backgroundColor: ICE.blue,
-          color: ICE.text,
+          backgroundColor: b.accent,
+          color: b.onAccent,
           fontFamily: ICE.display,
           fontSize: 56,
+          whiteSpace: "nowrap",
           transform: "skewX(-8deg)",
           scale: (
             interpolate(frame, [ICE_CTA_BUTTON_AT, ICE_CTA_BUTTON_AT + 12], [0, 1], { ...clamp, easing: Easing.spring({ damping: 10 }) }) * pulse
           ).toFixed(2),
         }}
       >
-        MESAJ AT, YERİNİ AYIRT →
+        {b.button}
       </Interactive.Div>
     </AbsoluteFill>
   );
