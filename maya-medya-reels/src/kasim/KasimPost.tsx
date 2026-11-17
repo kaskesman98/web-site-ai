@@ -2,14 +2,30 @@ import { AbsoluteFill } from "remotion";
 import { BRAND, FONT } from "../theme";
 
 // Maya Medya — Kasım kampanyası Instagram postu (1080x1350)
+// Ana renk #F4D6B0 (şampanya); premium vurgu için altın-bronz tonları
 const C = {
-  bg: "#0E0B09",
-  card: "#1A1511",
-  line: "#3A2F27",
+  bg: "#0B0806", // espresso siyahı
+  card: "#15100C",
+  line: "#3A2E22",
   accent: BRAND.accent, // #F4D6B0
-  text: "#FAF4EC",
-  muted: "#B9AA9A",
+  gold: "#E2B978",
+  bronze: "#A9783F",
+  text: "#FFF7EC",
+  muted: "#BFAE98",
 };
+// Metalik altın varak geçişi
+const GOLD = `linear-gradient(120deg, ${C.accent} 0%, ${C.gold} 28%, ${C.bronze} 50%, #EBC992 70%, ${C.accent} 100%)`;
+const goldText: React.CSSProperties = {
+  backgroundImage: GOLD,
+  WebkitBackgroundClip: "text",
+  backgroundClip: "text",
+  color: "transparent",
+};
+// Altın çerçeve (iç zemin + geçişli kenar)
+const goldBorder = (inner: string): React.CSSProperties => ({
+  border: "2px solid transparent",
+  background: `linear-gradient(${inner}, ${inner}) padding-box, ${GOLD} border-box`,
+});
 
 const PACKAGES = [
   {
@@ -40,7 +56,7 @@ const PACKAGES = [
 
 const stroke = {
   fill: "none",
-  stroke: C.accent,
+  stroke: C.gold,
   strokeWidth: 2.6,
   strokeLinecap: "round",
   strokeLinejoin: "round",
@@ -109,9 +125,16 @@ const Leaf: React.FC<{
       opacity,
     }}
   >
+    <defs>
+      <linearGradient id={`yaprak-${x}-${y}`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor={C.accent} />
+        <stop offset="0.5" stopColor={C.gold} />
+        <stop offset="1" stopColor={C.bronze} />
+      </linearGradient>
+    </defs>
     <path
       d="M50 4 L58 26 L78 14 L72 38 L96 40 L76 56 L88 72 L62 68 L54 96 L50 74 L46 96 L38 68 L12 72 L24 56 L4 40 L28 38 L22 14 L42 26 Z"
-      fill={color}
+      fill={color === "gold" ? `url(#yaprak-${x}-${y})` : color}
     />
     <path d="M50 30 V96" stroke="#00000033" strokeWidth={3} />
   </svg>
@@ -122,7 +145,7 @@ const Check = () => (
     <path
       d="M4 14 L10 20 L22 6"
       fill="none"
-      stroke={C.accent}
+      stroke={C.gold}
       strokeWidth={4}
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -147,12 +170,26 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
       {/* arka plan ışıkları */}
       <AbsoluteFill
         style={{
-          background: `radial-gradient(ellipse at 50% 18%, ${C.accent}26 0%, transparent 50%)`,
+          background: `radial-gradient(ellipse at 50% 18%, ${C.gold}2E 0%, transparent 50%)`,
         }}
       />
       <AbsoluteFill
         style={{
-          background: `radial-gradient(ellipse at 50% 105%, ${C.accent}1A 0%, transparent 45%)`,
+          background: `radial-gradient(ellipse at 50% 105%, ${C.bronze}30 0%, transparent 45%)`,
+        }}
+      />
+
+      {/* ince altın çerçeve */}
+      <div
+        style={{
+          position: "absolute",
+          inset: story ? "200px 22px 230px" : 22,
+          borderRadius: 28,
+          ...goldBorder("transparent"),
+          background: `${GOLD} border-box`,
+          WebkitMask: "linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0)",
+          mask: "linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0)",
+          opacity: 0.55,
         }}
       />
 
@@ -162,7 +199,7 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
         y={-30}
         size={190}
         rotate={-20}
-        color={C.accent}
+        color="gold"
         opacity={0.9}
       />
       <Leaf
@@ -170,7 +207,7 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
         y={-60}
         size={120}
         rotate={25}
-        color={C.accent}
+        color="gold"
         opacity={0.45}
       />
       <Leaf
@@ -178,7 +215,7 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
         y={130}
         size={80}
         rotate={60}
-        color={C.accent}
+        color="gold"
         opacity={0.7}
       />
       <Leaf
@@ -186,7 +223,7 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
         y={-40}
         size={200}
         rotate={15}
-        color={C.accent}
+        color="gold"
         opacity={0.5}
       />
       <Leaf
@@ -194,7 +231,7 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
         y={110}
         size={110}
         rotate={-35}
-        color={C.accent}
+        color="gold"
         opacity={0.85}
       />
       <Leaf
@@ -202,7 +239,7 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
         y={H - 100}
         size={130}
         rotate={40}
-        color={C.accent}
+        color="gold"
         opacity={0.6}
       />
       <Leaf
@@ -210,7 +247,7 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
         y={H - 90}
         size={120}
         rotate={-50}
-        color={C.accent}
+        color="gold"
         opacity={0.4}
       />
 
@@ -235,9 +272,9 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
             letterSpacing: 6,
           }}
         >
-          <div style={{ width: 70, height: 2, backgroundColor: C.accent }} />
-          MAYA MEDYA
-          <div style={{ width: 70, height: 2, backgroundColor: C.accent }} />
+          <div style={{ width: 70, height: 2, backgroundImage: GOLD }} />
+          <span style={goldText}>MAYA MEDYA</span>
+          <div style={{ width: 70, height: 2, backgroundImage: GOLD }} />
         </div>
         <div
           style={{
@@ -246,6 +283,9 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
             letterSpacing: -6,
             lineHeight: 0.95,
             marginTop: 10 * gap,
+            paddingBottom: 6,
+            ...goldText,
+            filter: `drop-shadow(0 6px 24px ${C.gold}40)`,
           }}
         >
           Kasım
@@ -258,9 +298,10 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
               right: -30,
               top: 34,
               bottom: 8,
-              backgroundColor: C.accent,
+              backgroundImage: GOLD,
               borderRadius: 999,
               rotate: "-3deg",
+              boxShadow: `0 10px 40px ${C.gold}45`,
             }}
           />
           <div
@@ -284,14 +325,14 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
           style={{
             marginTop: 22 * gap,
             padding: "12px 34px",
-            border: `2px solid ${C.accent}`,
+            ...goldBorder(C.bg),
             borderRadius: 999,
             fontSize: 30,
             fontWeight: 700,
           }}
         >
           İşletme ve Marka Sahiplerine{" "}
-          <span style={{ color: C.accent }}>Özel</span>
+          <span style={goldText}>Özel</span>
         </div>
         <div
           style={{
@@ -308,7 +349,7 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
           paketlerimiz{" "}
           <span
             style={{
-              backgroundColor: C.accent,
+              backgroundImage: GOLD,
               color: C.bg,
               fontWeight: 700,
               padding: "1px 10px",
@@ -337,11 +378,12 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
                 position: "relative",
                 display: "flex",
                 flexDirection: "column",
-                backgroundColor: C.card,
-                border: `2px solid ${i ? C.accent : C.line}`,
+                ...(i
+                  ? goldBorder(C.card)
+                  : { backgroundColor: C.card, border: `2px solid ${C.bronze}55` }),
                 borderRadius: 30,
                 padding: "26px 26px 22px",
-                boxShadow: i ? `0 0 50px ${C.accent}30` : "none",
+                boxShadow: i ? `0 0 60px ${C.gold}38` : "none",
               }}
             >
               {p.badge ? (
@@ -350,7 +392,7 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
                     position: "absolute",
                     top: -17,
                     right: 24,
-                    backgroundColor: C.accent,
+                    backgroundImage: GOLD,
                     color: C.bg,
                     fontSize: 18,
                     fontWeight: 900,
@@ -367,8 +409,10 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
                   fontFamily: FONT.serif,
                   fontStyle: "italic",
                   fontSize: 50,
-                  color: C.accent,
-                  lineHeight: 1,
+                  lineHeight: 1.1,
+                  paddingRight: 8,
+                  alignSelf: "flex-start",
+                  ...goldText,
                 }}
               >
                 {p.name}
@@ -404,9 +448,9 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
                   borderRadius: 20,
                   padding: "14px 0 12px",
                   textAlign: "center",
-                  backgroundColor: i ? C.accent : "transparent",
-                  border: `3px solid ${C.accent}`,
-                  color: i ? C.bg : C.accent,
+                  ...(i
+                    ? { backgroundImage: GOLD, color: C.bg, boxShadow: `0 8px 30px ${C.gold}40` }
+                    : { ...goldBorder(C.card), borderWidth: 3, color: C.accent }),
                 }}
               >
                 <div
@@ -434,15 +478,14 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
             width: "100%",
             padding: "14px 24px",
             borderRadius: 999,
-            border: `2px solid ${C.line}`,
-            backgroundColor: C.card,
+            ...goldBorder(C.card),
             textAlign: "center",
             fontSize: 25,
             fontWeight: 700,
           }}
         >
           Profesyonel ekipmanlarla tüm çekim ve prodüksiyon süreci{" "}
-          <span style={{ color: C.accent }}>dahil!</span>
+          <span style={goldText}>dahil!</span>
         </div>
         <div style={{ display: "flex", width: "100%", marginTop: 20 * gap }}>
           {ICONS.map((ic, i) => (
@@ -454,7 +497,7 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
                 flexDirection: "column",
                 alignItems: "center",
                 gap: 6,
-                borderLeft: i ? `2px solid ${C.line}` : "none",
+                borderLeft: i ? `2px solid ${C.bronze}55` : "none",
               }}
             >
               <svg width={56} height={56} viewBox="0 0 60 60">
@@ -490,9 +533,10 @@ export const KasimPost: React.FC<{ story?: boolean }> = ({ story = false }) => {
             style={{
               padding: "16px 38px",
               borderRadius: 999,
-              backgroundColor: C.accent,
+              backgroundImage: GOLD,
               color: C.bg,
               fontSize: 30,
+              boxShadow: `0 8px 30px ${C.gold}45`,
               fontWeight: 900,
             }}
           >
