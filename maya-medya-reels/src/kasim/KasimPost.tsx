@@ -7,8 +7,6 @@ const C = {
   card: "#1A1511",
   line: "#3A2F27",
   accent: BRAND.accent, // #F4D6B0
-  warm: "#D9894A",
-  deep: "#8E4B2A",
   text: "#FAF4EC",
   muted: "#B9AA9A",
 };
@@ -88,24 +86,24 @@ const Leaf: React.FC<{ x: number; y: number; size: number; rotate: number; color
 
 const Check = () => (
   <svg width={26} height={26} viewBox="0 0 26 26" style={{ flexShrink: 0 }}>
-    <path d="M4 14 L10 20 L22 6" fill="none" stroke={C.warm} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M4 14 L10 20 L22 6" fill="none" stroke={C.accent} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
 export const KasimPost: React.FC = () => (
   <AbsoluteFill lang="tr" style={{ backgroundColor: C.bg, fontFamily: FONT.sans, color: C.text, overflow: "hidden" }}>
     {/* arka plan ışıkları */}
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 18%, ${C.warm}38 0%, transparent 50%)` }} />
-    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 105%, ${C.deep}55 0%, transparent 45%)` }} />
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 18%, ${C.accent}26 0%, transparent 50%)` }} />
+    <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 105%, ${C.accent}1A 0%, transparent 45%)` }} />
 
     {/* yapraklar */}
-    <Leaf x={-40} y={-30} size={190} rotate={-20} color={C.warm} />
-    <Leaf x={90} y={-60} size={120} rotate={25} color={C.deep} />
-    <Leaf x={20} y={130} size={80} rotate={60} color={C.accent} opacity={0.8} />
-    <Leaf x={900} y={-40} size={200} rotate={15} color={C.deep} />
-    <Leaf x={850} y={110} size={110} rotate={-35} color={C.warm} />
-    <Leaf x={990} y={1250} size={130} rotate={40} color={C.warm} opacity={0.9} />
-    <Leaf x={-50} y={1260} size={120} rotate={-50} color={C.deep} opacity={0.9} />
+    <Leaf x={-40} y={-30} size={190} rotate={-20} color={C.accent} opacity={0.9} />
+    <Leaf x={90} y={-60} size={120} rotate={25} color={C.accent} opacity={0.45} />
+    <Leaf x={20} y={130} size={80} rotate={60} color={C.accent} opacity={0.7} />
+    <Leaf x={900} y={-40} size={200} rotate={15} color={C.accent} opacity={0.5} />
+    <Leaf x={850} y={110} size={110} rotate={-35} color={C.accent} opacity={0.85} />
+    <Leaf x={990} y={1250} size={130} rotate={40} color={C.accent} opacity={0.6} />
+    <Leaf x={-50} y={1260} size={120} rotate={-50} color={C.accent} opacity={0.4} />
 
     <div style={{ position: "absolute", inset: 0, padding: "46px 64px 40px", display: "flex", flexDirection: "column", alignItems: "center" }}>
       {/* üst başlık */}
@@ -123,12 +121,12 @@ export const KasimPost: React.FC = () => (
             right: -30,
             top: 34,
             bottom: 8,
-            background: `linear-gradient(90deg, transparent, ${C.warm}CC 12%, ${C.deep} 88%, transparent)`,
+            backgroundColor: C.accent,
             borderRadius: 999,
             rotate: "-3deg",
           }}
         />
-        <div style={{ position: "relative", fontFamily: FONT.serif, fontStyle: "italic", fontSize: 108, lineHeight: 1.05, color: C.accent, rotate: "-3deg" }}>
+        <div style={{ position: "relative", fontFamily: FONT.serif, fontStyle: "italic", fontSize: 108, lineHeight: 1.05, color: C.bg, rotate: "-3deg", padding: "0 10px" }}>
           Kampanyası
         </div>
       </div>
@@ -168,7 +166,7 @@ export const KasimPost: React.FC = () => (
               border: `2px solid ${i ? C.accent : C.line}`,
               borderRadius: 30,
               padding: "26px 26px 22px",
-              boxShadow: i ? `0 0 50px ${C.warm}40` : "none",
+              boxShadow: i ? `0 0 50px ${C.accent}30` : "none",
             }}
           >
             {p.badge ? (
@@ -204,8 +202,9 @@ export const KasimPost: React.FC = () => (
                 borderRadius: 20,
                 padding: "14px 0 12px",
                 textAlign: "center",
-                background: i ? `linear-gradient(135deg, ${C.accent}, ${C.warm})` : `linear-gradient(135deg, ${C.warm}, ${C.deep})`,
-                color: i ? C.bg : C.text,
+                backgroundColor: i ? C.accent : "transparent",
+                border: `3px solid ${C.accent}`,
+                color: i ? C.bg : C.accent,
               }}
             >
               <div style={{ fontSize: 58, fontWeight: 900, letterSpacing: -2, lineHeight: 1 }}>
